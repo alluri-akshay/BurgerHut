@@ -1,107 +1,57 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef, useState } from "react";
+import { FiArrowRight, FiCalendar } from "react-icons/fi";
+import { createRecord } from "../data/api";
 
 const Reservation = () => {
+  const [result, setResult] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const request = useRef(null);
+  const submit = async event => {
+    event.preventDefault();
+    if (busy) return;
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setBusy(true);
+    setResult(null);
+    request.current ||= crypto.randomUUID();
+    try {
+      const record = await createRecord("reservations", { ...data, guests: Number(data.guests) }, request.current);
+      setResult({ message: "Reservation request saved locally · " + record.id.slice(0, 8) + ". No table is confirmed." });
+      form.reset();
+      setDate("");
+      setTime("");
+      request.current = null;
+    } catch (error) { setResult({ error: true, message: error.message }); }
+    finally { setBusy(false); }
+  };
+  const today = new Date();
+  const localDate = [today.getFullYear(), String(today.getMonth() + 1).padStart(2,"0"), String(today.getDate()).padStart(2,"0")].join("-");
   return (
-    <section
-      id="reservations"
-      className="bg-[#0f172a] py-20 px-4 sm:px-6 md:px-12 text-white"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
-        className="max-w-3xl mx-auto text-center mb-12"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold text-yellow-400 mb-4">
-          Book Your Table
-        </h2>
-        <p className="text-gray-300 text-base md:text-lg">
-          Planning a visit? Reserve your spot in advance and skip the wait!
-        </p>
-      </motion.div>
-
-      <motion.form
-        initial={{ opacity: 0, y: 80 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2 }}
-        viewport={{ once: true }}
-        className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#1e293b] p-6 sm:p-8 rounded-xl shadow-lg"
-      >
-        {/* Name */}
-        <div>
-          <label className="block mb-2 text-sm font-semibold text-gray-300">
-            Full Name
-          </label>
-          <input
-            type="text"
-            placeholder="John Doe"
-            className="w-full px-4 py-3 rounded-lg bg-[#0f172a] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          />
+    <section id="reservations" className="section reservation-section">
+      <div className="shell reservation-layout">
+        <div className="reservation-copy">
+          <FiCalendar className="reservation-icon" />
+          <h2>Save a seat.</h2>
+          <p>Planning a visit? Reserve your spot in advance and skip the wait!</p>
+          <p className="prototype-note">Local demo · Requests are stored on this computer only.</p>
         </div>
-
-        {/* Email */}
-        <div>
-          <label className="block mb-2 text-sm font-semibold text-gray-300">
-            Email
-          </label>
-          <input
-            type="email"
-            placeholder="john@example.com"
-            className="w-full px-4 py-3 rounded-lg bg-[#0f172a] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          />
-        </div>
-
-        {/* Date */}
-        <div>
-          <label className="block mb-2 text-sm font-semibold text-gray-300">
-            Date
-          </label>
-          <input
-            type="date"
-            className="w-full px-4 py-3 rounded-lg bg-[#0f172a] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          />
-        </div>
-
-        {/* Time */}
-        <div>
-          <label className="block mb-2 text-sm font-semibold text-gray-300">
-            Time
-          </label>
-          <input
-            type="time"
-            className="w-full px-4 py-3 rounded-lg bg-[#0f172a] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          />
-        </div>
-
-        {/* Guests */}
-        <div className="md:col-span-2">
-          <label className="block mb-2 text-sm font-semibold text-gray-300">
-            Number of Guests
-          </label>
-          <input
-            type="number"
-            placeholder="2"
-            min="1"
-            className="w-full px-4 py-3 rounded-lg bg-[#0f172a] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          />
-        </div>
-
-        {/* Submit Button */}
-        <div className="md:col-span-2 text-center">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            type="submit"
-            className="bg-yellow-400 text-[#0f172a] font-semibold px-8 py-3 rounded-full shadow-lg hover:bg-yellow-300 transition-all duration-300"
-          >
-            Reserve Now
-          </motion.button>
-        </div>
-      </motion.form>
+        <form className="form-panel" onSubmit={submit} onChange={() => { request.current = null; setResult(null); }}>
+          <fieldset className="form-grid" disabled={busy}>
+            <label>Full name<input name="name" type="text" placeholder="Enter your full name" autoComplete="name" maxLength="100" required /></label>
+            <label>Email<input name="email" type="email" placeholder="Enter your email address" autoComplete="email" maxLength="254" required /></label>
+            <label>Date<span className={"picker-field" + (!date ? " is-empty" : "")}><input name="date" type="date" min={localDate} value={date} onChange={e => setDate(e.target.value)} required />{!date && <span className="picker-placeholder" aria-hidden="true">Select a date</span>}</span></label>
+            <label>Time<span className={"picker-field" + (!time ? " is-empty" : "")}><input name="time" type="time" value={time} onChange={e => setTime(e.target.value)} required />{!time && <span className="picker-placeholder" aria-hidden="true">Select a time</span>}</span></label>
+            <label className="full-field">Number of guests<input name="guests" type="number" placeholder="Enter number of guests" min="1" max="99" required /></label>
+            <button type="submit" className="button primary full-field form-submit">{busy ? "Submitting…" : "Request Reservation"} <FiArrowRight /></button>
+          </fieldset>
+          {result && <p role={result.error ? "alert" : "status"} className={"form-status" + (result.error ? " form-error" : "")}>{result.message}</p>}
+        </form>
+      </div>
     </section>
   );
 };
-
 export default Reservation;
+
+

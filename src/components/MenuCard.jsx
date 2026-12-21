@@ -1,55 +1,36 @@
-import React, { useState } from "react";
+import React from "react";
+import { FiMinus, FiPlus } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
+import DietIndicator from "./DietIndicator";
 
-const MenuCard = ({ item }) => {
-  const { addToCart } = useCart();
-  const [added, setAdded] = useState(false);
-
-  const handleAddToCart = () => {
-    addToCart({
-      id: item.id,
-      name: item.name,
-      image: item.image,
-      price: Number(item.price),
-    });
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1500);
-  };
-
+export const QuantityControl = ({ item }) => {
+  const { changeQuantity } = useCart();
   return (
-    <div className="bg-[#1e293b] text-white rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 p-4 flex flex-col justify-between h-full w-full">
-      <div className="overflow-hidden rounded-xl mb-4">
-        <img
-          src={item.image}
-          alt={item.name}
-          className="w-full h-48 object-cover rounded-xl transform transition-transform duration-300 hover:scale-105"
-        />
-      </div>
-
-      <h3 className="text-lg sm:text-xl font-bold mb-1 text-yellow-400">
-        {item.name}
-      </h3>
-      <p className="text-sm sm:text-base text-gray-300 mb-4">
-        {item.description}
-      </p>
-
-      <div className="flex justify-between items-center mt-auto pt-2">
-        <span className="text-base sm:text-lg font-bold text-yellow-400">
-          ₹{item.price}
-        </span>
-        <button
-          onClick={handleAddToCart}
-          className={`px-4 py-1 rounded-md font-semibold transition-all duration-300 ${
-            added
-              ? "bg-green-500 text-white"
-              : "bg-yellow-400 text-[#0f172a] hover:bg-yellow-300"
-          }`}
-        >
-          {added ? "✓ Added" : "Add to Cart"}
-        </button>
-      </div>
+    <div className="quantity-control">
+      <button aria-label={"Decrease quantity of " + item.name} onClick={() => changeQuantity(item.id, -1)}><FiMinus /></button>
+      <span aria-live="polite" aria-label={item.name + " quantity"}>{item.quantity}</span>
+      <button aria-label={"Increase quantity of " + item.name} disabled={item.quantity >= 99} onClick={() => changeQuantity(item.id, 1)}><FiPlus /></button>
     </div>
   );
 };
 
+const MenuCard = ({ item }) => {
+  const { cartItems, addToCart } = useCart();
+  const inCart = cartItems.find(entry => entry.id === item.id);
+  return (
+    <article className="menu-card">
+      <div className="menu-photo"><img src={item.image} alt={item.name} loading="lazy" /><DietIndicator diet={item.diet} /></div>
+      <div className="menu-content">
+        <div className="menu-title"><h3>{item.name}</h3><strong>₹{item.price}</strong></div>
+        <p>{item.description}</p>
+        <div className="menu-bottom">
+          {inCart ? <><span className="in-basket">In your basket</span><QuantityControl item={inCart} /></> :
+            <button onClick={() => addToCart(item)} className="add-button" aria-label={"Add " + item.name + " to cart"}><FiPlus /> Add to Cart</button>}
+        </div>
+      </div>
+    </article>
+  );
+};
 export default MenuCard;
+
+

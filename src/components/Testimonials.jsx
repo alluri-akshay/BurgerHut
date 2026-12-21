@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FaChevronLeft, FaChevronRight, FaStar } from "react-icons/fa";
-
+import React, { useEffect, useState } from "react";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 const testimonials = [
   {
     name: "Vinay Kumar",
@@ -29,93 +27,33 @@ const testimonials = [
   },
 ];
 
-const fadeVariants = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -30 },
-};
 
 const Testimonials = () => {
   const [current, setCurrent] = useState(0);
-
-  // Auto-slide every 5 seconds
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const next = () => setCurrent((prev) => (prev + 1) % testimonials.length);
-  const prev = () =>
-    setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => setCurrent(prev => (prev + 1) % testimonials.length), 5000);
+    return () => clearInterval(timer);
+  }, [paused]);
+  const review = testimonials[current];
   return (
-    <section
-      id="testimonials"
-      className="bg-[#0b1120] text-white py-20 px-4 sm:px-8 md:px-12"
-    >
-      <div className="text-center mb-12">
-        <h2 className="text-4xl md:text-5xl font-bold text-yellow-400 mb-4">
-          What Our Customers Say
-        </h2>
-        <p className="text-gray-300 text-lg">
-          Real words from our satisfied customers 🍔
-        </p>
+    <section id="testimonials" className="section shell reviews">
+      <div className="section-heading">
+        <div><h2>Good words from good people.</h2></div>
+        <p>Real words from our satisfied customers.</p>
       </div>
-
-      <div className="relative max-w-3xl mx-auto">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current}
-            variants={fadeVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="bg-[#1e293b] p-8 sm:p-10 rounded-xl shadow-xl text-center"
-          >
-            <div className="flex justify-center mb-4">
-              <img
-                src={testimonials[current].image}
-                alt={`Customer ${testimonials[current].name}`}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-yellow-400 object-cover"
-              />
-            </div>
-            <h3 className="text-xl sm:text-2xl font-semibold text-yellow-400 mb-2">
-              {testimonials[current].name}
-            </h3>
-            <p className="text-gray-200 italic mb-4 max-w-xl mx-auto">
-              “{testimonials[current].quote}”
-            </p>
-            <div className="flex justify-center gap-1 text-yellow-400">
-              {[...Array(5)].map((_, i) => (
-                <FaStar key={`star-${i}`} />
-              ))}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Navigation Controls */}
-        <div className="flex justify-between items-center mt-8 px-8 text-yellow-400 text-2xl">
-          <button
-            onClick={prev}
-            aria-label="Previous testimonial"
-            className="hover:text-yellow-300 transition duration-200"
-          >
-            <FaChevronLeft />
-          </button>
-          <button
-            onClick={next}
-            aria-label="Next testimonial"
-            className="hover:text-yellow-300 transition duration-200"
-          >
-            <FaChevronRight />
-          </button>
+      <div className="review-panel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+        <div className="review-person"><img src={review.image} alt="" loading="lazy" /><div><strong>{review.name}</strong><span className="stars" aria-label="5 stars">★★★★★</span></div></div>
+        <blockquote>“{review.quote}”</blockquote>
+        <div className="review-controls">
+          <span>{current + 1} / {testimonials.length}</span>
+          <button className="icon-button" aria-label="Previous testimonial" onClick={() => setCurrent((current - 1 + testimonials.length) % testimonials.length)}><FiArrowLeft /></button>
+          <button className="icon-button" aria-label="Next testimonial" onClick={() => setCurrent((current + 1) % testimonials.length)}><FiArrowRight /></button>
         </div>
       </div>
     </section>
   );
 };
-
 export default Testimonials;
+

@@ -1,161 +1,111 @@
-import React, { useState, useEffect } from "react";
-import { Link as RouterLink, useLocation } from "react-router-dom";
-import {
-  FaShoppingCart,
-  FaBars,
-  FaTimes,
-  FaHome,
-  FaInfoCircle,
-  FaUtensils,
-  FaBook,
-  FaEnvelope,
-} from "react-icons/fa";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { FiShoppingBag, FiMenu, FiX } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
+import { sections, sectionPath, sectionForPath } from "../data/routes";
 
-const navItems = [
-  { id: "home", label: "Home", icon: <FaHome /> },
-  { id: "about", label: "About", icon: <FaInfoCircle /> },
-  { id: "menu", label: "Menu", icon: <FaUtensils /> },
-  { id: "reservations", label: "Reservations", icon: <FaBook /> },
-  { id: "contact", label: "Contact", icon: <FaEnvelope /> },
+export const navItems = [
+  ["home", "Home"], ["menu", "Menu"], ["about", "About"],
+  ["reservations", "Reservations"], ["gallery", "Gallery"], ["contact", "Contact"],
 ];
 
+export const Brand = () => (
+  <Link to="/" className="brand" aria-label="Burger Hut home">
+    <img src="/images/burgerhut-mark.svg" alt="" width="42" height="42" />
+    <span>Burger<span>Hut</span></span>
+  </Link>
+);
+
 const Header = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const pageSection = sectionForPath(location.pathname);
   const { totalQuantity } = useCart();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const previousLocation = useRef(null);
 
   useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-      let current = "home";
-      for (const item of navItems) {
-        const section = document.getElementById(item.id);
-        if (section && section.offsetTop - 100 <= window.scrollY) {
-          current = item.id;
-        }
-      }
-      setActiveSection(current);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToSection = (e, id) => {
-    e.preventDefault();
-    const target = document.querySelector(id);
-    if (target) {
-      window.scrollTo({ top: target.offsetTop - 80, behavior: "smooth" });
+    const legacySection = location.hash.slice(1);
+    if (pageSection && sections.includes(legacySection)) {
+      navigate(sectionPath(legacySection), { replace: true });
+      return;
     }
-  };
+    const initial = previousLocation.current === null || previousLocation.current === location.key;
+    previousLocation.current = location.key;
+    let frame;
+    const cancel = () => cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const element = pageSection && pageSection !== "home" ? document.getElementById(pageSection) : null;
+      const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
+      const start = window.scrollY;
+      const end = element
+        ? Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, element.getBoundingClientRect().top + start - headerHeight))
+        : 0;
+      const distance = end - start;
+      if (initial || !pageSection || window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(distance) < 2) {
+        window.scrollTo({ top: end, behavior: "instant" });
+        return;
+      }
+      const duration = Math.min(320, Math.max(160, Math.abs(distance) / 4));
+      const began = performance.now();
+      const animate = time => {
+        const progress = Math.max(0, Math.min(1, (time - began) / duration));
+        const eased = 1 - Math.pow(1 - progress, 3);
+        window.scrollTo({ top: start + distance * eased, behavior: "instant" });
+        if (progress < 1) frame = requestAnimationFrame(animate);
+      };
+      frame = requestAnimationFrame(animate);
+    });
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchstart", cancel, { passive: true });
+    window.addEventListener("keydown", cancel);
+    return () => {
+      cancel();
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      window.removeEventListener("keydown", cancel);
+    };
+  }, [pageSection, location.hash, location.key, navigate]);
+  useEffect(() => {
+    const update = () => {
+      let current = "home";
+      const sectionStart = document.querySelector(".site-header")?.getBoundingClientRect().bottom + 2;
+      for (const [id] of navItems) {
+        if (document.getElementById(id)?.getBoundingClientRect().top <= sectionStart) current = id;
+      }
+      if (document.getElementById("contact") && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = "contact";
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [location.pathname]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-[#030712]/90 backdrop-blur-md shadow-md"
-          : "bg-transparent"
-      } text-white font-poppins overflow-x-hidden`}
-    >
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-4 md:px-6 py-4">
-        {/* Logo + Brand */}
-        <RouterLink to="/" className="flex items-center gap-2">
-          <img src="/images/logo.png" alt="Logo" className="w-12 h-12" />
-          <span className="text-2xl font-extrabold tracking-wide">
-            <span className="text-white">Burger</span>
-            <span className="text-yellow-400 ml-1">Hut</span>
-          </span>
-        </RouterLink>
-
-        {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center space-x-6 ml-auto text-sm tracking-wide">
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                onClick={(e) => scrollToSection(e, `#${item.id}`)}
-                className={`relative transition duration-300 pb-1 ${
-                  activeSection === item.id
-                    ? "text-yellow-400"
-                    : "hover:text-yellow-400"
-                }`}
-              >
-                {item.label}
-                <span
-                  className={`absolute bottom-0 left-0 w-full h-0.5 bg-yellow-400 transition-transform duration-300 transform ${
-                    activeSection === item.id
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Cart Icon with badge */}
-        <RouterLink
-          to="/cart"
-          className="relative text-yellow-400 text-xl ml-6 hover:scale-110 transition"
-        >
-          <FaShoppingCart />
-          {totalQuantity > 0 && (
-            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-              {totalQuantity}
-            </span>
-          )}
-        </RouterLink>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          className="md:hidden ml-4 text-2xl text-yellow-400"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
-        </button>
+    <header className="site-header">
+      <div className="header-inner shell">
+        <Brand />
+        <nav className={open ? "site-nav is-open" : "site-nav"} aria-label="Main navigation">
+          {navItems.map(([id,label]) => <Link key={id} to={sectionPath(id)} onClick={() => setOpen(false)} className={pageSection && active === id ? "active" : ""}>{label}</Link>)}
+        </nav>
+        <div className="header-actions">
+          <Link className="cart-link" to="/cart" onClick={() => setOpen(false)} aria-label={`Cart, ${totalQuantity} ${totalQuantity === 1 ? "item" : "items"}`}>
+            <FiShoppingBag aria-hidden="true" /> <span>Basket</span><b>{totalQuantity}</b>
+          </Link>
+          <button className="icon-button nav-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <FiX /> : <FiMenu />}</button>
+        </div>
       </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ x: "-100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
-            transition={{ type: "tween", duration: 0.4 }}
-            className="fixed top-16 left-0 w-full bg-[#030712]/95 backdrop-blur-md text-white px-6 py-6 shadow-md md:hidden z-40 overflow-x-hidden"
-          >
-            <ul className="space-y-4 text-lg font-medium">
-              {navItems.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    onClick={(e) => scrollToSection(e, `#${item.id}`)}
-                    className={`flex items-center gap-3 transition ${
-                      activeSection === item.id
-                        ? "text-yellow-400"
-                        : "hover:text-yellow-400"
-                    }`}
-                  >
-                    <span className="text-xl">{item.icon}</span>
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 };
-
 export default Header;
+
+
+
+
+
+
+
+
+

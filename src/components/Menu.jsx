@@ -1,117 +1,59 @@
-import React, { useRef } from "react";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import React, { useState } from "react";
+import { FiSearch, FiX, FiShoppingBag, FiArrowRight } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import { menuItems } from "../data/menu";
 import MenuCard from "./MenuCard";
+import { DietIcon } from "./DietIndicator";
 
-const menuItems = [
-  {
-    id: 1,
-    name: "Classic Cheeseburger",
-    description: "Juicy beef patty, melted cheese, fresh lettuce, and tomatoes.",
-    price: 100,
-    image: "/images/burger1.jpg",
-  },
-  {
-    id: 2,
-    name: "BBQ Bacon Burger",
-    description: "Grilled to perfection with smoky BBQ sauce and crispy bacon.",
-    price: 90,
-    image: "/images/burger2.jpg",
-  },
-  {
-    id: 3,
-    name: "Spicy Jalapeño Burger",
-    description: "Kick it up a notch with jalapeños and chipotle mayo.",
-    price: 120,
-    image: "/images/burger3.jpg",
-  },
-  {
-    id: 4,
-    name: "Double Beef Supreme",
-    description: "Double the beef, double the satisfaction.",
-    price: 150,
-    image: "/images/burger4.jpg",
-  },
-  {
-    id: 5,
-    name: "Cheese Overload",
-    description: "Triple cheese layer with crispy bun.",
-    price: 80,
-    image: "/images/burger5.jpg",
-  },
-  {
-    id: 6,
-    name: "Mushroom Melt",
-    description: "Sautéed mushrooms with melted swiss cheese.",
-    price: 60,
-    image: "/images/burger6.jpg",
-  },
+const filters = [
+  { value: "all", label: "All" },
+  { value: "veg", label: "Veg" },
+  { value: "non-veg", label: "Non-Veg" },
 ];
 
 const Menu = () => {
-  const scrollRef = useRef(null);
-
-  const scroll = (direction) => {
-    const { current } = scrollRef;
-    if (current) {
-      current.scrollBy({
-        left: direction === "left" ? -320 : 320,
-        behavior: "smooth",
-      });
-    }
-  };
-
+  const [search, setSearch] = useState("");
+  const [diet, setDiet] = useState("all");
+  const { cartItems, totalQuantity, totalPrice } = useCart();
+  const query = search.trim().toLowerCase();
+  const filtered = menuItems.filter(item =>
+    (diet === "all" || item.diet === diet) &&
+    (item.name + " " + item.description).toLowerCase().includes(query)
+  );
+  const reset = () => { setSearch(""); setDiet("all"); };
   return (
-    <section
-      id="menu"
-      className="bg-[#0b1120] py-20 px-4 sm:px-6 md:px-12 lg:px-20 text-white overflow-x-hidden"
-    >
-      <div className="text-center mb-12">
-        <h2 className="text-4xl md:text-5xl font-bold text-yellow-400 mb-4">
-          Our Menu
-        </h2>
-        <p className="text-gray-300 text-lg">
-          Handcrafted burgers made fresh with love!
-        </p>
-      </div>
-
-      <div className="relative max-w-full">
-        {/* Left Arrow */}
-        <button
-          onClick={() => scroll("left")}
-          className="absolute left-0 top-1/2 transform -translate-y-1/2 z-20 bg-yellow-400 text-[#0f172a] p-3 rounded-full hover:bg-yellow-300 transition shadow-md hidden sm:flex"
-        >
-          <FaChevronLeft />
-        </button>
-
-        {/* Scrollable Menu */}
-        <div
-          ref={scrollRef}
-          className="flex gap-6 overflow-x-auto scroll-smooth px-2 sm:px-4 md:px-6 lg:px-8 scrollbar-hide"
-          style={{
-            scrollSnapType: "x mandatory",
-            WebkitOverflowScrolling: "touch",
-          }}
-        >
-          {menuItems.map((item) => (
-            <div
-              key={item.id}
-              className="min-w-[260px] sm:min-w-[300px] md:min-w-[320px] scroll-snap-align-start"
-            >
-              <MenuCard item={item} />
+    <section id="menu" className="section menu-section">
+      <div className="shell">
+        <div className="section-heading menu-heading">
+          <div><h2>Meet the menu.</h2><p>Handcrafted burgers made fresh with love.</p></div>
+          <div className="menu-tools">
+            <div className="diet-filters" role="group" aria-label="Filter by dietary preference">
+              {filters.map(filter => (
+                <button className={diet === filter.value ? "diet-filter selected" : "diet-filter"} key={filter.value} aria-pressed={diet === filter.value} onClick={() => setDiet(filter.value)}>
+                  {filter.value !== "all" && <DietIcon diet={filter.value} />}{filter.label}
+                </button>
+              ))}
             </div>
-          ))}
+            <div className="menu-search"><FiSearch aria-hidden="true" /><input aria-label="Search burgers" value={search} placeholder="Find a burger" onChange={e => setSearch(e.target.value)} />{search && <button aria-label="Clear search" onClick={() => setSearch("")}><FiX /></button>}</div>
+          </div>
         </div>
-
-        {/* Right Arrow */}
-        <button
-          onClick={() => scroll("right")}
-          className="absolute right-0 top-1/2 transform -translate-y-1/2 z-20 bg-yellow-400 text-[#0f172a] p-3 rounded-full hover:bg-yellow-300 transition shadow-md hidden sm:flex"
-        >
-          <FaChevronRight />
-        </button>
+        {totalQuantity > 0 && (
+          <div className="menu-basket" aria-label="Basket summary">
+            <div className="basket-previews" aria-hidden="true">
+              {cartItems.slice(0,3).map(item => <img key={item.id} src={item.image} alt="" />)}
+            </div>
+            <div className="basket-dock-info" aria-live="polite"><strong>{totalQuantity} {totalQuantity === 1 ? "item" : "items"} in basket</strong><span>₹{totalPrice.toFixed(2)}</span></div>
+            <Link to="/cart" className="basket-dock-link"><FiShoppingBag aria-hidden="true" /> View basket <FiArrowRight aria-hidden="true" /></Link>
+          </div>
+        )}
+        <div className="menu-grid">
+          {filtered.map(item => <MenuCard key={item.id} item={item} />)}
+        </div>
+        {!filtered.length && <p className="no-results" role="status">No burgers match your selection. <button className="text-link" onClick={reset}>Show all burgers</button></p>}
       </div>
     </section>
   );
 };
-
 export default Menu;
+

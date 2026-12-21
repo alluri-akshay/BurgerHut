@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "node server/index.js",
+    "server": "node server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test server/server.test.js"
   },
   "dependencies": {
     "framer-motion": "^12.18.1",
