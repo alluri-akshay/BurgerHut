@@ -2,19 +2,24 @@
 
 # Burger Hut
 
-A modern burger restaurant website built with React, Vite, and a lightweight local Node.js backend.
+A modern burger restaurant website built with React, Vite, Tailwind CSS, and a lightweight local Node.js backend.
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Local_API-339933?logo=node.js&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-burgerhut--gamma.vercel.app-7C3AED?style=flat-square&logo=vercel&logoColor=white)](https://burgerhut-gamma.vercel.app/)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Local_API-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 
 </div>
+
+## Live Demo
+
+Visit the deployed frontend at **[burgerhut-gamma.vercel.app](https://burgerhut-gamma.vercel.app/)**.
 
 ## Features
 
 - **Menu & Dietary Filters** — 9 burgers (Veg & Non-Veg) with prices, descriptions, and item-level dietary indicators.
-- **Cart & Demo Orders** — Browser-saved basket with server-side price and total calculation on submit.
+- **Cart & Demo Orders** — Browser-saved basket (`localStorage`) with server-side price and total calculation on submit.
 - **Reservations & Contact** — Validated booking requests and contact messages saved locally with a reference ID.
 - **Clean Routing** — Direct URLs for `/`, `/menu`, `/about`, `/reservations`, `/testimonials`, `/gallery`, `/contact`, `/cart`, and `/admin`.
 - **Local Admin Dashboard** — View, filter, and update statuses for orders, reservations, and messages at `/admin`.
