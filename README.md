@@ -1,13 +1,16 @@
 <div align="center">
 
-# Burger Hut
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/images/brand/burgerhut-logo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="public/images/brand/burgerhut-logo-light.svg" />
+  <img src="public/images/brand/burgerhut-logo-light.svg" alt="Burger Hut" width="320" />
+</picture>
 
-A modern burger restaurant website built with React, Vite, Tailwind CSS, and a lightweight local Node.js backend.
+A modern burger restaurant website built with React, Vite, and a lightweight local Node.js backend.
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-burgerhut--gamma.vercel.app-7C3AED?style=flat-square&logo=vercel&logoColor=white)](https://burgerhut-gamma.vercel.app/)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-Local_API-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 
 </div>

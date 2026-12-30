@@ -1,0 +1,26 @@
+{
+  "name": "Burger Hut",
+  "short_name": "Burger Hut",
+  "description": "Handcrafted burgers grilled fresh and fast.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfafc",
+  "theme_color": "#28204e",
+  "icons": [
+    {
+      "src": "/images/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/brand/burgerhut-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

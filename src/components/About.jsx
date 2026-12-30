@@ -4,7 +4,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 
 const About = () => (
   <section id="about" className="section shell about">
-    <div className="about-photo"><img src="/images/aboutBurger.jpg" alt="Burger Hut handcrafted burger" loading="lazy" /></div>
+    <div className="about-photo"><img src="/images/about/about-burger.jpg" alt="Burger Hut handcrafted burger" loading="lazy" /></div>
     <div className="about-copy">
       <p className="eyebrow"><span /> About Burger Hut</p>
       <h2>Where flavor<br /> meets fire.</h2>

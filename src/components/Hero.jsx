@@ -13,7 +13,7 @@ const Hero = () => (
         <Link className="text-link" to="/reservations">Book a table <FiArrowUpRight /></Link>
       </div>
     </div>
-    <div className="hero-image"><img src="/images/hero-lavender.webp" alt="Classic cheeseburger with beef, melted cheese, lettuce and tomato" fetchPriority="high" /></div>
+    <div className="hero-image"><img src="/images/hero/hero-lavender.webp" alt="Classic cheeseburger with beef, melted cheese, lettuce and tomato" fetchPriority="high" /></div>
   </section>
 );
 export default Hero;

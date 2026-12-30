@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#e8defb"/>
+  <circle cx="1080" cy="110" r="220" fill="#d8c8f8" opacity="0.65"/>
+  <circle cx="120" cy="540" r="190" fill="#ffdc55" opacity="0.32"/>
+  <g transform="translate(496, 130) scale(3.25)">
+    <rect width="64" height="64" rx="16" fill="#28204e"/>
+    <path d="M12 27h40c-1-10-8-16-20-16s-19 6-20 16zM12 43h40c0 6-5 10-11 10H23c-6 0-11-4-11-10z" fill="#ffdc55"/>
+    <path d="M13 35h10l8 5 7-5h13" fill="none" stroke="#ffdc55" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="m25 19 3-2m9 0 3 2" stroke="#28204e" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="600" y="438" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="96" font-weight="800" letter-spacing="-4.5" fill="#29204f">Burger<tspan dx="12" fill="#4e36a2">Hut</tspan></text>
+  <text x="600" y="502" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="32" font-weight="600" letter-spacing="-0.5" fill="#51476b">Good food. Great burgers.</text>
+</svg>

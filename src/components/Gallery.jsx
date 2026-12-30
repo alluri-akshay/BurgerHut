@@ -3,10 +3,10 @@ import { Link, useLocation } from "react-router-dom";
 import { FiX, FiMaximize2, FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
 const galleryImages = [
-  { src: "/images/gallery-table.webp", title: "Freshly served", alt: "Classic cheeseburger and crispy chicken burger on a casual dining table" },
-  { src: "/images/gallery-grill.webp", title: "On the grill", alt: "Freshly seared burger patties on a hot flat-top grill" },
-  { src: "/images/gallery-close.webp", title: "A closer look", alt: "Close-up of a burger with jalapeño slices and creamy chipotle sauce" },
-  { src: "/images/gallery-share.webp", title: "Good food to share", alt: "Three different burgers on paper wraps with lavender napkins" },
+  { src: "/images/gallery/gallery-table.webp", title: "Freshly served", alt: "Classic cheeseburger and crispy chicken burger on a casual dining table" },
+  { src: "/images/gallery/gallery-grill.webp", title: "On the grill", alt: "Freshly seared burger patties on a hot flat-top grill" },
+  { src: "/images/gallery/gallery-close.webp", title: "A closer look", alt: "Close-up of a burger with jalapeño slices and creamy chipotle sauce" },
+  { src: "/images/gallery/gallery-share.webp", title: "Good food to share", alt: "Three different burgers on paper wraps with lavender napkins" },
 ];
 
 const Gallery = () => {

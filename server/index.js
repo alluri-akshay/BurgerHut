@@ -12,7 +12,7 @@ const storeFile = resolve(process.env.BURGERHUT_DATA_FILE || resolve(project, "s
 const staticRoot = resolve(process.env.BURGERHUT_STATIC_DIR || resolve(project, "dist"));
 const publicRoot = resolve(project, "public");
 const port = Number(process.env.PORT || 4174);
-const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
+const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json; charset=utf-8" };
 
 class RequestError extends Error {}
 const requireValue = (condition, message) => { if (!condition) throw new RequestError(message); };

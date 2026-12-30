@@ -3,25 +3,25 @@ import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 const testimonials = [
   {
     name: "Vinay Kumar",
-    image: "/images/customer1.jpg",
+    image: "/images/customers/customer-1.jpg",
     quote:
       "The burgers here are absolutely amazing! Fresh, juicy, and packed with flavor. Highly recommend!",
   },
   {
     name: "Sneha Verma",
-    image: "/images/customer2.jpg",
+    image: "/images/customers/customer-2.jpg",
     quote:
       "Loved the quick service and delicious options. My go-to place for comfort food!",
   },
   {
     name: "Rohan Mehta",
-    image: "/images/customer3.jpg",
+    image: "/images/customers/customer-3.jpg",
     quote:
       "Incredible taste and a vibrant vibe! Burger Hut is my weekend ritual now.",
   },
   {
     name: "Ananya Singh",
-    image: "/images/customer4.jpg",
+    image: "/images/customers/customer-4.jpg",
     quote:
       "I’m a huge foodie and this place is top-notch. Great service and heavenly burgers!",
   },

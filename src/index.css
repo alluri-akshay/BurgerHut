@@ -75,7 +75,6 @@ fieldset { padding: 0; margin: 0; min-width: 0; border: 0; }
 .menu-card:hover { box-shadow: 0 6px 22px #38237b0c; }
 .menu-photo { aspect-ratio: 1.55; border-radius: 14px; background: #1a1716; overflow: hidden; }
 .menu-photo img { width: 100%; height: 100%; object-fit: contain; }
-.menu-card:first-child .menu-photo:has(img[src*="lavender"]) { background: #dfc4ed; }
 .menu-content { padding: 14px 10px 8px; display: flex; flex-direction: column; flex: 1; }
 .menu-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
 .menu-title h3 { font-size: 1.15rem; font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }

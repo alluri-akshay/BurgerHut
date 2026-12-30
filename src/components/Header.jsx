@@ -11,7 +11,7 @@ export const navItems = [
 
 export const Brand = () => (
   <Link to="/" className="brand" aria-label="Burger Hut home">
-    <img src="/images/burgerhut-mark.svg" alt="" width="42" height="42" />
+    <img src="/images/brand/burgerhut-mark.svg" alt="" width="42" height="42" />
     <span>Burger<span>Hut</span></span>
   </Link>
 );
