@@ -613,3 +613,102 @@ h2 { font-size: clamp(2rem, 3.5vw, 3.15rem); letter-spacing: -.045em; }
 .form-submit > svg { flex-shrink: 0; font-size: 1.12rem; transition: transform .18s ease; }
 .form-submit:hover:not(:disabled) > svg { transform: translateX(3px); }
 @media(prefers-reduced-motion: reduce) { .form-submit:hover:not(:disabled) > svg { transform: none; } }
+
+/* Typography system: Bricolage Grotesque + DM Sans + JetBrains Mono */
+:root {
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --font-accent: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 800;
+  --display-tracking: -0.04em;
+  --display-leading: 0.98;
+  --brand-tracking: -0.045em;
+  --brand-weight: 800;
+  --hero-em-style: normal;
+  --quote-style: normal;
+  --font-card-title: var(--font-display);
+  font-family: var(--font-body);
+}
+
+body, button, input, textarea, select { font-family: var(--font-body); }
+
+h1, h2,
+.cart-page h1,
+.admin-heading h1,
+.admin-list-heading h2,
+.order-summary h2,
+.empty-cart h2,
+.cart-list-heading h2,
+.contact-form h3,
+.confirm-dialog h2,
+.order-review .review-heading h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+}
+
+.hero h1 {
+  letter-spacing: calc(var(--display-tracking) - 0.01em);
+  line-height: 0.98;
+}
+.hero h1 em { font-style: var(--hero-em-style); font-weight: 600; }
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: var(--brand-weight);
+  letter-spacing: var(--brand-tracking);
+}
+
+.menu-title h3,
+.cart-item-info h3,
+.review-order-items strong,
+.footer-grid h3 {
+  font-family: var(--font-card-title);
+  letter-spacing: -0.015em;
+}
+
+.review-panel blockquote {
+  font-family: var(--font-display);
+  font-style: var(--quote-style);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+}
+
+.eyebrow,
+.diet-indicator,
+.diet-filter,
+.admin-state,
+.basket-count,
+.review-controls > span,
+.gallery-note,
+.prototype-note,
+.admin-footnote,
+.footer-bottom,
+.cart-link b,
+.menu-title strong,
+.quantity-control span,
+.basket-dock-info > span,
+.summary-line span:last-child,
+.summary-total strong,
+.cart-item-total strong,
+.review-order-items b,
+.review-order-total strong,
+.receipt-details strong,
+.admin-stat strong,
+.admin-record-header strong,
+.admin-order-total strong,
+.admin-record-details li strong,
+.cart-mobile-checkout > div > strong,
+.lightbox-controls span {
+  font-family: var(--font-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow { letter-spacing: 0.14em; font-weight: 700; }
+.menu-title strong,
+.summary-total strong,
+.cart-item-total strong,
+.admin-stat strong { letter-spacing: -0.02em; }
+
